@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-decoration"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="hero">
+                <div class="hero-card">
+                    <div class="hero-icon">🌿</div>
+                    <div>
+                        <p class="eyebrow">Smart Plant Monitoring</p>
+                        <h1 class="title">Plant Disease Detection</h1>
+                    </div>
+                </div>
+                <p class="subtitle">Upload a leaf image and get instant disease analysis with clear confidence scores.</p>
+                <div class="badge">Fast • Accurate • Easy</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="upload-section">
+                <form id="uploadForm" class="upload-form">
+                    <div class="file-input-wrapper">
+                        <label for="imageInput" class="file-label">
+                            <div class="upload-icon">📷</div>
+                            <span class="upload-text">Upload a plant image</span>
+                            <span class="upload-hint">Drag & drop or browse from your device</span>
+                        </label>
+                        <input type="file" id="imageInput" accept="image/*" required class="file-input">
+                    </div>
+                    <button type="submit" class="btn-primary">Analyze Plant</button>
+                </form>
+            </section>
+
+            <section class="quick-features">
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Instant results</h3>
+                    <p>Get fast disease detection with a single upload.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🛡️</span>
+                    <h3>Trusted insights</h3>
+                    <p>Clear diagnosis to help protect your plants quickly.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🌿</span>
+                    <h3>Garden friendly</h3>
+                    <p>Designed for growers, gardeners, and plant lovers.</p>
+                </div>
+            </section>
+
+            <div class="preview-card" id="previewSection" style="display:none;">
+                <div class="preview-card-top">
+                    <span class="preview-badge">Selected image</span>
+                    <span id="previewCaption" class="preview-caption">Preview of selected plant image.</span>
+                </div>
+                <img id="preview" class="preview-image" alt="Plant preview">
+            </div>
+
+            <div id="result" class="result-container"></div>
+
+            <section class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">💡</div>
+                    <div>
+                        <h2>Why use this tool?</h2>
+                        <p>Detect symptoms early and protect your crops with a simple image upload. Our model helps identify common plant diseases fast.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🔍</div>
+                    <div>
+                        <h2>How it works</h2>
+                        <p>Upload a leaf photo, start the analysis, and review the disease result along with a confidence score and helpful insights.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>Plant Disease Detection • Built for growers and gardeners.</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
