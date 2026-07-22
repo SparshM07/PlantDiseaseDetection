@@ -1,0 +1,344 @@
+{
+  "Apple___Apple_scab": {
+    "title": "Apple Scab",
+    "crop": "Apple",
+    "type": "Fungal Disease",
+    "description": "Apple scab is caused by the fungus Venturia inaequalis. It produces olive-green to brown velvety spots on leaves, fruit, and twigs, causing leaves to drop early.",
+    "causes": "High humidity, prolonged leaf wetness, and cool spring temperatures.",
+    "prevention": [
+      "Plant scab-resistant apple varieties.",
+      "Rake and destroy fallen leaves in autumn to remove overwintering spores.",
+      "Prune canopy for better air circulation and sunlight exposure."
+    ],
+    "treatment": [
+      "Apply copper-based fungicides or sulfur spray before bud burst.",
+      "Use bio-fungicides containing Bacillus subtilis during early leaf expansion."
+    ]
+  },
+  "Apple___Black_rot": {
+    "title": "Apple Black Rot",
+    "crop": "Apple",
+    "type": "Fungal Disease",
+    "description": "Caused by Botryosphaeria obtusa. Causes frog-eye leaf spots, purple spots on young leaves, black sunken cankers on branches, and rotting fruit.",
+    "causes": "Warm weather with rainfall, infected dead wood, and mummified fruits.",
+    "prevention": [
+      "Remove mummified fruit and dead branches from the orchard.",
+      "Prune out active cankers during winter dormancy.",
+      "Keep trees vigorous with proper fertilizing and watering."
+    ],
+    "treatment": [
+      "Spray captan or thiophanate-methyl fungicides from petall fall through harvest."
+    ]
+  },
+  "Apple___Cedar_apple_rust": {
+    "title": "Cedar Apple Rust",
+    "crop": "Apple",
+    "type": "Fungal Disease",
+    "description": "Caused by Gymnosporangium juniperi-virginianae. Features bright orange-yellow spots on upper leaf surfaces and tubular spore structures beneath.",
+    "causes": "Alternate host proximity (Eastern Red Cedar/Juniper trees) during moist spring weather.",
+    "prevention": [
+      "Avoid planting apple trees near junipers or red cedar trees (within 1-2 miles if possible).",
+      "Remove galls from nearby cedar trees before spring rains."
+    ],
+    "treatment": [
+      "Apply myclobutanil or immunox fungicide sprays starting at pink bud stage."
+    ]
+  },
+  "Apple___healthy": {
+    "title": "Healthy Apple Plant",
+    "crop": "Apple",
+    "type": "Healthy",
+    "description": "The apple leaves appear vibrant green, free of leaf spots, rusts, or fungal lesions.",
+    "causes": "Optimal nutrition, proper watering, and good orchard management.",
+    "prevention": [
+      "Maintain proper fertilization based on soil tests.",
+      "Ensure adequate watering during fruit development.",
+      "Inspect foliage regularly for early signs of pests or disease."
+    ],
+    "treatment": [
+      "No disease treatment required. Continue regular maintenance care."
+    ]
+  },
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+    "title": "Corn Cercospora / Gray Leaf Spot",
+    "crop": "Corn (Maize)",
+    "type": "Fungal Disease",
+    "description": "Caused by Cercospora zeae-maydis. Causes rectangular tan to gray lesions bordered by leaf veins, reducing photosynthetic capacity.",
+    "causes": "High humidity, prolonged warm wet conditions, and continuous corn cropping.",
+    "prevention": [
+      "Use resistant corn hybrids.",
+      "Practice crop rotation with non-host crops like soybeans.",
+      "Till under crop residue after harvest to accelerate decomposition."
+    ],
+    "treatment": [
+      "Apply foliar strobilurin or triazole fungicides at tassel stage if disease pressure is high."
+    ]
+  },
+  "Corn_(maize)___Common_rust_": {
+    "title": "Corn Common Rust",
+    "crop": "Corn (Maize)",
+    "type": "Fungal Disease",
+    "description": "Caused by Puccinia sorghi. Characterized by small, powdery, cinnamon-brown pustules scattered across both leaf surfaces.",
+    "causes": "Wind-borne spores carried from warmer regions under cool, humid weather.",
+    "prevention": [
+      "Plant rust-resistant hybrids.",
+      "Plant early in the season to avoid peak spore loads."
+    ],
+    "treatment": [
+      "Fungicide treatment (e.g., azoxystrobin) is rarely needed unless infection appears early on susceptible lines."
+    ]
+  },
+  "Corn_(maize)___Northern_Leaf_Blight": {
+    "title": "Corn Northern Leaf Blight",
+    "crop": "Corn (Maize)",
+    "type": "Fungal Disease",
+    "description": "Caused by Exserohilum turcicum. Features long, elliptical, grayish-green to tan lesions that can spread and kill entire leaves.",
+    "causes": "Moderate temperatures (18-27°C) with extended leaf wetness from dew or rain.",
+    "prevention": [
+      "Select resistant corn hybrids with Ht genes.",
+      "Rotate crops every 1-2 years.",
+      "Incorporate infected crop residue into the soil."
+    ],
+    "treatment": [
+      "Fungicides (triazoles or strobilurins) applied around silking stage if upper leaves are affected."
+    ]
+  },
+  "Corn_(maize)___healthy": {
+    "title": "Healthy Corn Plant",
+    "crop": "Corn (Maize)",
+    "type": "Healthy",
+    "description": "Corn leaves are dark green and uniform without rust pustules or necrotic leaf blights.",
+    "causes": "Good soil fertility, balanced nitrogen supply, and favorable weather.",
+    "prevention": [
+      "Provide adequate nitrogen and irrigation.",
+      "Monitor fields for early pest or weed stress."
+    ],
+    "treatment": [
+      "No treatment necessary. Maintain standard agronomic practices."
+    ]
+  },
+  "Pepper__bell___Bacterial_spot": {
+    "title": "Bell Pepper Bacterial Spot",
+    "crop": "Bell Pepper",
+    "type": "Bacterial Disease",
+    "description": "Caused by Xanthomonas species. Causes small, dark, water-soaked leaf spots that turn brown with yellow halos, leading to defoliation.",
+    "causes": "Warm wet weather, overhead irrigation, and infected seeds.",
+    "prevention": [
+      "Use certified disease-free seeds and transplants.",
+      "Avoid overhead watering; use drip irrigation.",
+      "Rotate pepper crops with non-solanaceous crops for at least 2 years."
+    ],
+    "treatment": [
+      "Apply copper hydroxide sprays combined with mancozeb to manage bacterial spread."
+    ]
+  },
+  "Pepper__bell___healthy": {
+    "title": "Healthy Bell Pepper",
+    "crop": "Bell Pepper",
+    "type": "Healthy",
+    "description": "Pepper leaves are smooth, deep green, and free from bacterial lesions or mottling.",
+    "causes": "Proper watering, balanced nutrients, and clean soil.",
+    "prevention": [
+      "Maintain steady watering and mulching.",
+      "Keep garden beds free from weeds."
+    ],
+    "treatment": [
+      "No treatment required."
+    ]
+  },
+  "Potato___Early_blight": {
+    "title": "Potato Early Blight",
+    "crop": "Potato",
+    "type": "Fungal Disease",
+    "description": "Caused by Alternaria solani. Dark brown to black spots with concentric rings ('target' appearance) develop on older leaves.",
+    "causes": "Alternating wet and dry weather, nutrient-stressed or mature plants.",
+    "prevention": [
+      "Maintain adequate plant vigor through nitrogen management.",
+      "Practice 3-year crop rotation.",
+      "Destroy potato volunteer plants and crop residue."
+    ],
+    "treatment": [
+      "Apply chlorothalonil, mancozeb, or copper-based fungicides when symptoms first appear."
+    ]
+  },
+  "Potato___Late_blight": {
+    "title": "Potato Late Blight",
+    "crop": "Potato",
+    "type": "Oomycete Disease",
+    "description": "Caused by Phytophthora infestans (historically responsible for the Irish Potato Famine). Causes pale green water-soaked spots that turn dark brown with white fungal growth underneath.",
+    "causes": "Cool, wet, humid weather (15-20°C with 90%+ humidity).",
+    "prevention": [
+      "Plant certified disease-free seed tubers.",
+      "Destroy infected plants immediately to stop rapid airborne spore spread.",
+      "Hill up soil around potatoes to protect tubers from spores washed off leaves."
+    ],
+    "treatment": [
+      "Apply preventative systemic fungicides like metalaxyl or cymoxanil before rainy periods."
+    ]
+  },
+  "Potato___healthy": {
+    "title": "Healthy Potato Plant",
+    "crop": "Potato",
+    "type": "Healthy",
+    "description": "Potato foliage is dense, lush green, and free of concentric lesions or blight symptoms.",
+    "causes": "Healthy seed tubers and favorable growing environment.",
+    "prevention": [
+      "Provide steady moisture and proper hilling.",
+      "Scout foliage weekly."
+    ],
+    "treatment": [
+      "No treatment needed."
+    ]
+  },
+  "Tomato_Bacterial_spot": {
+    "title": "Tomato Bacterial Spot",
+    "crop": "Tomato",
+    "type": "Bacterial Disease",
+    "description": "Caused by Xanthomonas bacteria. Appears as tiny water-soaked dark spots on leaves and fruit, causing leaf yellowing and drop.",
+    "causes": "Splashing rain, high humidity, and handling wet foliage.",
+    "prevention": [
+      "Use disease-resistant tomato varieties.",
+      "Avoid overhead watering and working in wet plants.",
+      "Practice crop rotation."
+    ],
+    "treatment": [
+      "Spray fixed copper mixed with mancozeb or bactericides."
+    ]
+  },
+  "Tomato_Early_blight": {
+    "title": "Tomato Early Blight",
+    "crop": "Tomato",
+    "type": "Fungal Disease",
+    "description": "Caused by Alternaria solani. Lower leaves develop dark spots with yellow halos and concentric target rings.",
+    "causes": "Warm temperatures, high humidity, and splashing soil.",
+    "prevention": [
+      "Mulch heavily under tomato plants to prevent soil splash.",
+      "Prune lower leaves that touch the ground.",
+      "Water at the base of the plant."
+    ],
+    "treatment": [
+      "Use copper spray or bio-fungicides like Neem oil / Bacillus subtilis early."
+    ]
+  },
+  "Tomato_Late_blight": {
+    "title": "Tomato Late Blight",
+    "crop": "Tomato",
+    "type": "Oomycete Disease",
+    "description": "Caused by Phytophthora infestans. Large, irregular dark brown water-soaked blotches on leaves and stems with white mold on leaf undersides.",
+    "causes": "Persistent cool and wet conditions.",
+    "prevention": [
+      "Ensure wide plant spacing for airflow.",
+      "Avoid leaves staying wet overnight.",
+      "Destroy heavily infected plants."
+    ],
+    "treatment": [
+      "Apply preventative copper fungicides before cool rainy weather."
+    ]
+  },
+  "Tomato_Leaf_Mold": {
+    "title": "Tomato Leaf Mold",
+    "crop": "Tomato",
+    "type": "Fungal Disease",
+    "description": "Caused by Passalora fulva. Pale green or yellow spots on upper leaf surfaces with velvety olive-green to brown mold underneath.",
+    "causes": "High relative humidity (>85%) and poor air movement in greenhouses or dense gardens.",
+    "prevention": [
+      "Increase ventilation in greenhouses.",
+      "Space plants properly and prune suckers.",
+      "Keep leaves dry."
+    ],
+    "treatment": [
+      "Apply bio-fungicides or copper hydroxide when first symptoms appear."
+    ]
+  },
+  "Tomato_Septoria_leaf_spot": {
+    "title": "Tomato Septoria Leaf Spot",
+    "crop": "Tomato",
+    "type": "Fungal Disease",
+    "description": "Caused by Septoria lycopersici. Small circular spots with dark brown margins and gray centers containing tiny black specks.",
+    "causes": "Warm rainy weather and infected plant debris in soil.",
+    "prevention": [
+      "Remove infected bottom leaves early.",
+      "Apply straw mulch to prevent soil splashing.",
+      "Practice 3-year crop rotation."
+    ],
+    "treatment": [
+      "Spray chlorothalonil or copper-based fungicides starting at first sign of infection."
+    ]
+  },
+  "Tomato_Spider_mites_Two_spotted_spider_mite": {
+    "title": "Tomato Two-Spotted Spider Mites",
+    "crop": "Tomato",
+    "type": "Pest Infection",
+    "description": "Tiny spider mites feed on leaf sap, causing yellow stippling, bronzing, leaf curling, and fine webbing on leaf undersides.",
+    "causes": "Hot, dry, and dusty conditions favor rapid mite multiplication.",
+    "prevention": [
+      "Keep plants well-watered and reduce dust.",
+      "Introduce beneficial predator mites (Phytoseiulus persimilis).",
+      "Avoid overuse of broad-spectrum chemical insecticides that kill natural predators."
+    ],
+    "treatment": [
+      "Spray insecticidal soap, Neem oil, or miticides directly onto leaf undersides."
+    ]
+  },
+  "Tomato__Target_Spot": {
+    "title": "Tomato Target Spot",
+    "crop": "Tomato",
+    "type": "Fungal Disease",
+    "description": "Caused by Corynespora cassiicola. Pinpoint spots enlarge into brown circular lesions with light brown centers and yellow halos.",
+    "causes": "High humidity and moderate temperatures (20-28°C).",
+    "prevention": [
+      "Avoid overhead irrigation.",
+      "Ensure good air movement through pruning.",
+      "Remove infected leaves."
+    ],
+    "treatment": [
+      "Apply protective fungicides such as azoxystrobin or copper fungicides."
+    ]
+  },
+  "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+    "title": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+    "crop": "Tomato",
+    "type": "Viral Disease",
+    "description": "Transmitted by Bemisia tabaci whiteflies. Causes severe leaf curling upward, yellowing margins, stunted plant growth, and flower drop.",
+    "causes": "Whitefly vectors spreading the geminivirus between host plants.",
+    "prevention": [
+      "Use TYLCV-resistant tomato cultivars.",
+      "Cover young plants with insect netting / row covers.",
+      "Use yellow sticky traps to monitor whiteflies."
+    ],
+    "treatment": [
+      "Viruses cannot be cured; remove and destroy infected plants immediately.",
+      "Control whiteflies using Neem oil, horticultural oil, or insecticidal soaps."
+    ]
+  },
+  "Tomato__Tomato_mosaic_virus": {
+    "title": "Tomato Mosaic Virus (ToMV)",
+    "crop": "Tomato",
+    "type": "Viral Disease",
+    "description": "Causes light and dark green mottled 'mosaic' patterns on leaves, fern-like leaf distortion, and internal fruit browning.",
+    "causes": "Mechanically spread via hands, tools, contaminated seed, or tobacco products.",
+    "prevention": [
+      "Plant certified virus-free seed or resistant varieties.",
+      "Wash hands with soap and water after handling tobacco products.",
+      "Disinfect garden tools between plants with a 10% bleach solution."
+    ],
+    "treatment": [
+      "No cure available for viral infection. Destroy affected plants to prevent spread."
+    ]
+  },
+  "Tomato_healthy": {
+    "title": "Healthy Tomato Plant",
+    "crop": "Tomato",
+    "type": "Healthy",
+    "description": "Leaves are vibrant green, compound, and free from fungal spots, curling, or viral mottling.",
+    "causes": "Proper spacing, sun exposure, and balanced watering/fertilization.",
+    "prevention": [
+      "Provide 6-8 hours of direct sunlight.",
+      "Stake or cage tomatoes for foliage support.",
+      "Water consistently at the base."
+    ],
+    "treatment": [
+      "No treatment required."
+    ]
+  }
+}

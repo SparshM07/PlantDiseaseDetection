@@ -1,140 +1,89 @@
 # 🌿 Plant Disease Detection System
 
-A Deep Learning based web application that detects plant leaf diseases from uploaded images using a ResNet18 model and provides disease predictions with confidence scores.
+A Deep Learning based web application that detects plant leaf diseases from uploaded images using a ResNet18 model, provides disease predictions with confidence scores, and delivers actionable treatment remedies and prevention guidelines.
 
 ## 🚀 Features
 
-* Upload plant leaf images
-* Automatic disease detection
-* Deep Learning powered prediction
-* Confidence score display
-* User-friendly web interface
-* FastAPI backend
-* ResNet18 model trained on PlantVillage dataset
+* 📷 **Upload plant leaf images**: Drag & drop or browse from your device with live image preview.
+* 🔬 **Automatic disease detection**: Deep Learning powered diagnosis with confidence scores.
+* 💊 **Treatment Remedies & Advice**: Detailed actionable treatment options, organic remedies, and prevention tips for 23 plant categories.
+* 🛡️ **File Validation & Safety**: Input validation for valid image files and error handling.
+* ⚡ **FastAPI backend**: High-speed, lightweight asynchronous Python backend.
+* 🎨 **Modern Responsive UI**: Clean glassmorphism cards, animated confidence bars, and responsive layout.
 
 ## 🛠️ Tech Stack
 
 ### Backend
-
-* FastAPI
-* PyTorch
-* TorchVision
+* **FastAPI**: Asynchronous web framework & REST API.
+* **PyTorch & TorchVision**: Deep Learning model loading & tensor processing.
+* **Pillow (PIL)**: Image decoding and preprocessing.
 
 ### Frontend
-
-* HTML
-* CSS
-* JavaScript
+* **HTML5 / CSS3 / JavaScript (ES6+)**: Custom dynamic component architecture without external heavyweight dependencies.
+* **Jinja2**: HTML template rendering.
 
 ### Deep Learning
-
-* ResNet18
-* Transfer Learning
+* **ResNet-18**: Fine-tuned PyTorch Transfer Learning model trained on PlantVillage dataset.
 
 ## 📂 Project Structure
 
-PlantDiseaseDetection/
-
-├── app.py
-
-├── predict.py
-
-├── disease_info.json
-
-├── requirements.txt
-
-├── model/
-
-│   └── plant_disease_model.pth
-
-├── templates/
-
-│   └── index.html
-
-├── static/
-
-│   ├── style.css
-
-│   └── script.js
-
-## 🧠 Supported Diseases
-
-The model can classify 23 classes including:
-
-* Apple Scab
-* Apple Black Rot
-* Cedar Apple Rust
-* Corn Common Rust
-* Potato Early Blight
-* Potato Late Blight
-* Tomato Septoria Leaf Spot
-* Tomato Mosaic Virus
-* Tomato Yellow Leaf Curl Virus
-* Healthy Plant Classes
-
-and many more.
-
-## ⚙️ Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/Ujjwalvishwakarma30/PlantDiseaseDetection.git
-```
-
-Move into the project:
-
-```bash
-cd PlantDiseaseDetection
-```
-
-Create virtual environment:
-
-```bash
-python -m venv venv
-source venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the application:
-
-```bash
-uvicorn app:app --reload
-```
-
-Open:
-
 ```text
-http://127.0.0.1:8000
+PlantDiseaseDetection/
+├── app.py                      # FastAPI web server & API endpoints
+├── predict.py                  # Standalone CLI inference script
+├── model_utils.py              # Shared model loader, image preprocessing & class formatting
+├── disease_info.json           # Comprehensive database of disease descriptions & remedies
+├── requirements.txt            # Python environment dependencies
+├── test.jpeg                   # Sample leaf image for CLI testing
+├── model/
+│   └── plant_disease_model.pth # Pre-trained ResNet18 PyTorch state dict (~44.8 MB)
+├── templates/
+│   └── index.html              # Frontend user interface template
+└── static/
+    ├── style.css               # Modern UI design system & layout styles
+    └── script.js               # Client-side dynamic interaction & API integration
 ```
 
-## 📈 Model Details
+## 🧠 Supported Diseases & Crops (23 Classes)
 
-* Architecture: ResNet18
-* Framework: PyTorch
-* Number of Classes: 23
-* Input Size: 128 × 128
-* Output: Disease Name + Confidence Score
+* **Apple**: Apple Scab, Black Rot, Cedar Apple Rust, Healthy
+* **Corn (Maize)**: Cercospora / Gray Leaf Spot, Common Rust, Northern Leaf Blight, Healthy
+* **Bell Pepper**: Bacterial Spot, Healthy
+* **Potato**: Early Blight, Late Blight, Healthy
+* **Tomato**: Bacterial Spot, Early Blight, Late Blight, Leaf Mold, Septoria Leaf Spot, Two-Spotted Spider Mites, Target Spot, Yellow Leaf Curl Virus, Mosaic Virus, Healthy
 
-## 🔮 Future Improvements
+## ⚙️ Installation & Usage
 
-* Disease treatment recommendations
-* Fertilizer suggestions
-* Multi-language support
-* Mobile application
-* Cloud deployment
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/Ujjwalvishwakarma30/PlantDiseaseDetection.git
+   cd PlantDiseaseDetection
+   ```
+
+2. **Set up Virtual Environment**:
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   ```
+
+3. **Install Dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Run the FastAPI Web Application**:
+   ```bash
+   uvicorn app:app --reload
+   ```
+   Open your browser at `http://127.0.0.1:8000`.
+
+5. **Run CLI Prediction (Optional)**:
+   ```bash
+   python predict.py test.jpeg
+   ```
 
 ## 👨‍💻 Author
 
-Ujjwal Vishwakarma
-
-GitHub:
-https://github.com/Ujjwalvishwakarma30
-
-LinkedIn:
-https://www.linkedin.com/in/ujjwal-vishwakarma-362791287
+**Ujjwal Vishwakarma**
+* GitHub: [Ujjwalvishwakarma30](https://github.com/Ujjwalvishwakarma30)
+* LinkedIn: [Ujjwal Vishwakarma](https://www.linkedin.com/in/ujjwal-vishwakarma-362791287)

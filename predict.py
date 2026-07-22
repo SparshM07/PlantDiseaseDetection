@@ -1,76 +1,51 @@
-import torch
-import torch.nn as nn
-import torchvision
-from torchvision import transforms
+import os
+import sys
 from PIL import Image
+from model_utils import load_model, load_disease_info, predict_image
 
+def main():
+    image_path = sys.argv[1] if len(sys.argv) > 1 else "test.jpeg"
+    
+    if not os.path.exists(image_path):
+        print(f"❌ Image path '{image_path}' not found.")
+        sys.exit(1)
 
-class PlantDiseaseClassifier(nn.Module):
-    def __init__(self, num_classes=23):
-        super().__init__()
+    print(f"🔍 Loading model and running inference on '{image_path}'...")
+    
+    try:
+        model = load_model("model/plant_disease_model.pth")
+        disease_db = load_disease_info("disease_info.json")
+    except Exception as e:
+        print(f"❌ Error initializing model/db: {e}")
+        sys.exit(1)
 
-        self.base_model = torchvision.models.resnet18(weights=None)
+    image = Image.open(image_path)
+    result = predict_image(image, model, disease_db)
 
-        in_features = self.base_model.fc.in_features
-        self.base_model.fc = nn.Linear(in_features, num_classes)
+    print("\n" + "="*50)
+    print("🌿 PLANT DISEASE ANALYSIS RESULT")
+    print("="*50)
+    print(f"Disease Detected : {result['disease']}")
+    print(f"Confidence Score : {result['confidence']}%")
+    print(f"Status           : {'Healthy' if result['is_healthy'] else 'Disease / Pest Detected'}")
+    
+    if result.get("info"):
+        info = result["info"]
+        print(f"\nCrop            : {info.get('crop', 'N/A')}")
+        print(f"Disease Type    : {info.get('type', 'N/A')}")
+        print(f"Description     : {info.get('description', 'N/A')}")
+        print(f"Causes          : {info.get('causes', 'N/A')}")
+        
+        if info.get("prevention"):
+            print("\n🛡️ Prevention Measures:")
+            for p in info["prevention"]:
+                print(f"  • {p}")
+                
+        if info.get("treatment"):
+            print("\n💊 Recommended Treatment:")
+            for t in info["treatment"]:
+                print(f"  • {t}")
+    print("="*50 + "\n")
 
-    def forward(self, x):
-        return self.base_model(x)
-
-
-class_names = [
-    'Apple___Apple_scab',
-    'Apple___Black_rot',
-    'Apple___Cedar_apple_rust',
-    'Apple___healthy',
-    'Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot',
-    'Corn_(maize)___Common_rust_',
-    'Corn_(maize)___Northern_Leaf_Blight',
-    'Corn_(maize)___healthy',
-    'Pepper__bell___Bacterial_spot',
-    'Pepper__bell___healthy',
-    'Potato___Early_blight',
-    'Potato___Late_blight',
-    'Potato___healthy',
-    'Tomato_Bacterial_spot',
-    'Tomato_Early_blight',
-    'Tomato_Late_blight',
-    'Tomato_Leaf_Mold',
-    'Tomato_Septoria_leaf_spot',
-    'Tomato_Spider_mites_Two_spotted_spider_mite',
-    'Tomato__Target_Spot',
-    'Tomato__Tomato_YellowLeaf__Curl_Virus',
-    'Tomato__Tomato_mosaic_virus',
-    'Tomato_healthy'
-]
-
-model = PlantDiseaseClassifier()
-
-model.load_state_dict(
-    torch.load(
-        "model/plant_disease_model.pth",
-        map_location="cpu"
-    )
-)
-
-model.eval()
-
-transform = transforms.Compose([
-    transforms.Resize((128, 128)),
-    transforms.ToTensor()
-])
-
-image = Image.open("test.jpeg").convert("RGB")
-
-image = transform(image)
-image = image.unsqueeze(0)
-
-with torch.no_grad():
-    output = model(image)
-
-    probabilities = torch.softmax(output, dim=1)
-
-    confidence, predicted = torch.max(probabilities, 1)
-
-print("\nDisease:", class_names[predicted.item()])
-print(f"Confidence: {confidence.item()*100:.2f}%")
+if __name__ == "__main__":
+    main()
