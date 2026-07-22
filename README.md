@@ -2,6 +2,14 @@
 
 A Deep Learning based web application that detects plant leaf diseases from uploaded images using a ResNet18 model, provides disease predictions with confidence scores, and delivers actionable treatment remedies and prevention guidelines.
 
+## 🌐 Live Web Deployment
+
+> **Deployment Status**: 🟢 Active & Deployed Publicly  
+> **Deployment Date**: July 22, 2026  
+> **Live Website URL**: [https://plantdiseasedetection-1b2j.onrender.com](https://plantdiseasedetection-1b2j.onrender.com)
+
+This project was successfully deployed live on **July 22, 2026** on Render cloud infrastructure. The public web application allows growers, gardeners, and plant enthusiasts worldwide to upload leaf photos and receive instant real-time AI disease diagnostics alongside actionable organic and chemical treatment remedies.
+
 ## 🚀 Features
 
 * 📷 **Upload plant leaf images**: Drag & drop or browse from your device with live image preview.
@@ -33,6 +41,8 @@ PlantDiseaseDetection/
 ├── predict.py                  # Standalone CLI inference script
 ├── model_utils.py              # Shared model loader, image preprocessing & class formatting
 ├── disease_info.json           # Comprehensive database of disease descriptions & remedies
+├── Procfile                    # Web service process configuration for Render deployment
+├── Dockerfile                  # Containerized deployment blueprint
 ├── requirements.txt            # Python environment dependencies
 ├── test.jpeg                   # Sample leaf image for CLI testing
 ├── model/
@@ -52,7 +62,7 @@ PlantDiseaseDetection/
 * **Potato**: Early Blight, Late Blight, Healthy
 * **Tomato**: Bacterial Spot, Early Blight, Late Blight, Leaf Mold, Septoria Leaf Spot, Two-Spotted Spider Mites, Target Spot, Yellow Leaf Curl Virus, Mosaic Virus, Healthy
 
-## ⚙️ Installation & Usage
+## ⚙️ Installation & Local Usage
 
 1. **Clone the repository**:
    ```bash
