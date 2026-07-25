@@ -1,176 +1,71 @@
-const form = document.getElementById("uploadForm");
-const imageInput = document.getElementById("imageInput");
-const preview = document.getElementById("preview");
-const previewSection = document.getElementById("previewSection");
-const previewCaption = document.getElementById("previewCaption");
-const result = document.getElementById("result");
-const fileLabel = document.querySelector(".file-label");
+const form = document.getElementById('uploadForm');
+const imageInput = document.getElementById('imageInput');
+const preview = document.getElementById('preview');
+const previewSection = document.getElementById('previewSection');
+const previewCaption = document.getElementById('previewCaption');
+const result = document.getElementById('result');
+const fileLabel = document.querySelector('.file-label');
+const submitButton = form.querySelector('button[type="submit"]');
+const changeImage = document.getElementById('changeImage');
+let previewUrl = null;
 
-const onFileSelected = (file) => {
-    if (!file) {
-        previewSection.style.display = "none";
-        return;
-    }
+const escapeHTML = (value = '') => String(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
+const listItems = (items = []) => items.map(item => `<li>${escapeHTML(item)}</li>`).join('');
 
-    preview.src = URL.createObjectURL(file);
-    previewCaption.textContent = `Preview: ${file.name}`;
-    previewSection.style.display = "grid";
-};
+function onFileSelected(file) {
+    if (!file) { previewSection.hidden = true; return; }
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(file);
+    preview.src = previewUrl;
+    previewCaption.textContent = file.name;
+    previewSection.hidden = false;
+    result.innerHTML = '';
+}
 
-// Handle file input change
-imageInput.addEventListener("change", () => {
-    const file = imageInput.files[0];
+imageInput.addEventListener('change', () => onFileSelected(imageInput.files[0]));
+changeImage.addEventListener('click', () => imageInput.click());
+['dragenter', 'dragover'].forEach(event => fileLabel.addEventListener(event, e => { e.preventDefault(); fileLabel.classList.add('drag-over'); }));
+['dragleave', 'drop'].forEach(event => fileLabel.addEventListener(event, e => { e.preventDefault(); fileLabel.classList.remove('drag-over'); }));
+fileLabel.addEventListener('drop', e => {
+    const file = [...e.dataTransfer.files].find(item => item.type.startsWith('image/'));
+    if (!file) return;
+    const transfer = new DataTransfer(); transfer.items.add(file); imageInput.files = transfer.files;
     onFileSelected(file);
 });
 
-// Drag and drop functionality
-fileLabel.addEventListener("dragover", (e) => {
-    e.preventDefault();
-    fileLabel.classList.add("drag-over");
-});
-
-fileLabel.addEventListener("dragleave", () => {
-    fileLabel.classList.remove("drag-over");
-});
-
-fileLabel.addEventListener("drop", (e) => {
-    e.preventDefault();
-    fileLabel.classList.remove("drag-over");
-    const files = e.dataTransfer.files;
-    if (files.length > 0) {
-        imageInput.files = files;
-        const event = new Event("change", { bubbles: true });
-        imageInput.dispatchEvent(event);
-    }
-});
-
-// Form submission
-form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+form.addEventListener('submit', async event => {
+    event.preventDefault();
     const file = imageInput.files[0];
-
-    if (!file) return;
-
-    const formData = new FormData();
-    formData.append("file", file);
-
-    result.innerHTML = `
-        <div class="analyzing-card">
-            <div class="spinner"></div>
-            <p>Analyzing plant leaf health & diagnosing symptoms...</p>
-        </div>
-    `;
-
+    if (!file) { imageInput.click(); return; }
+    const formData = new FormData(); formData.append('file', file);
+    submitButton.disabled = true;
+    submitButton.querySelector('span').textContent = 'Assessing…';
+    result.innerHTML = `<div class="analyzing-card"><div class="spinner"></div><p>Looking closely at your leaf…</p></div>`;
     try {
-        const response = await fetch("/predict", {
-            method: "POST",
-            body: formData
-        });
-
-        if (!response.ok) {
-            const errData = await response.json().catch(() => ({}));
-            throw new Error(errData.detail || "Analysis failed");
-        }
-
+        const response = await fetch('/predict', { method: 'POST', body: formData });
+        if (!response.ok) { const error = await response.json().catch(() => ({})); throw new Error(error.detail || 'We could not complete this assessment.'); }
         const data = await response.json();
-        const confidence = Math.min(data.confidence, 100);
-        const isHealthy = data.is_healthy;
-        const info = data.info || {};
-
-        let preventionHTML = '';
-        if (info.prevention && info.prevention.length > 0) {
-            preventionHTML = `
-                <div class="advice-block prevention-block">
-                    <h3>🛡️ Prevention Guidelines</h3>
-                    <ul>
-                        ${info.prevention.map(item => `<li>${item}</li>`).join('')}
-                    </ul>
-                </div>
-            `;
-        }
-
-        let treatmentHTML = '';
-        if (info.treatment && info.treatment.length > 0) {
-            treatmentHTML = `
-                <div class="advice-block treatment-block">
-                    <h3>💊 Recommended Action & Remedies</h3>
-                    <ul>
-                        ${info.treatment.map(item => `<li>${item}</li>`).join('')}
-                    </ul>
-                </div>
-            `;
-        }
-
-        let detailsSection = '';
-        if (info.description || info.causes) {
-            detailsSection = `
-                <div class="info-details-grid">
-                    ${info.description ? `
-                        <div class="detail-card">
-                            <span class="detail-icon">📖</span>
-                            <div>
-                                <h4>Symptoms & Overview</h4>
-                                <p>${info.description}</p>
-                            </div>
-                        </div>
-                    ` : ''}
-                    ${info.causes ? `
-                        <div class="detail-card">
-                            <span class="detail-icon">🔬</span>
-                            <div>
-                                <h4>Root Cause & Conditions</h4>
-                                <p>${info.causes}</p>
-                            </div>
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-        }
-
-        result.innerHTML = `
-            <div class="result-wrapper ${isHealthy ? 'healthy-wrapper' : 'disease-wrapper'}">
-                <div class="result-header">
-                    <div class="status-badge ${isHealthy ? 'badge-healthy' : 'badge-disease'}">
-                        ${isHealthy ? '🌿 Healthy Plant' : '⚠️ Action Required'}
-                    </div>
-                    <div class="crop-tag">${info.crop || 'Plant Leaf'} • ${info.type || 'Diagnosis'}</div>
-                </div>
-
-                <div class="result-title-row">
-                    <div>
-                        <h2 class="detected-name">${data.disease}</h2>
-                        <span class="raw-tag">System Identifier: ${data.raw_disease}</span>
-                    </div>
-                    <div class="confidence-box">
-                        <span class="conf-score">${confidence}%</span>
-                        <span class="conf-label">Confidence</span>
-                    </div>
-                </div>
-
-                <div class="confidence-bar-container">
-                    <div class="confidence-bar-fill" style="width: ${confidence}%;"></div>
-                </div>
-
-                ${detailsSection}
-
-                <div class="advice-grid">
-                    ${preventionHTML}
-                    ${treatmentHTML}
-                </div>
-            </div>
-        `;
-
+        const confidence = Math.max(0, Math.min(Number(data.confidence) || 0, 100));
+        const info = data.info || {}; const healthy = Boolean(data.is_healthy);
+        const details = [
+            info.description && `<div class="detail-card"><div><h4>Symptoms & overview</h4><p>${escapeHTML(info.description)}</p></div></div>`,
+            info.causes && `<div class="detail-card"><div><h4>Likely conditions</h4><p>${escapeHTML(info.causes)}</p></div></div>`
+        ].filter(Boolean).join('');
+        const advice = [
+            info.prevention?.length && `<div class="advice-block prevention-block"><h3>Prevention</h3><ul>${listItems(info.prevention)}</ul></div>`,
+            info.treatment?.length && `<div class="advice-block treatment-block"><h3>Recommended next steps</h3><ul>${listItems(info.treatment)}</ul></div>`
+        ].filter(Boolean).join('');
+        result.innerHTML = `<article class="result-wrapper ${healthy ? 'healthy-wrapper' : 'disease-wrapper'}">
+            <div class="result-header"><span class="status-badge ${healthy ? 'badge-healthy' : 'badge-disease'}">${healthy ? 'Healthy plant' : 'Care recommended'}</span><span class="crop-tag">${escapeHTML(info.crop || 'Plant leaf')} · ${escapeHTML(info.type || 'Assessment')}</span></div>
+            <div class="result-title-row"><div><h2 class="detected-name">${escapeHTML(data.disease || 'Assessment complete')}</h2><span class="raw-tag">Model result: ${escapeHTML(data.raw_disease || '—')}</span></div><div class="confidence-box"><span class="conf-score">${confidence.toFixed(1)}%</span><span class="conf-label">Confidence</span></div></div>
+            <div class="confidence-bar-container"><div class="confidence-bar-fill" style="width:${confidence}%"></div></div>
+            ${details ? `<div class="info-details-grid">${details}</div>` : ''}${advice ? `<div class="advice-grid">${advice}</div>` : ''}
+        </article>`;
         result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
     } catch (error) {
-        result.innerHTML = `
-            <div class="error-card">
-                <span class="error-icon">❌</span>
-                <div>
-                    <h4>Diagnosis Error</h4>
-                    <p>${error.message || 'Error processing image. Please try again with a clear leaf photo.'}</p>
-                </div>
-            </div>
-        `;
+        result.innerHTML = `<div class="error-card"><div><h4>Assessment unavailable</h4><p>${escapeHTML(error.message || 'Please try another clear plant photo.')}</p></div></div>`;
+    } finally {
+        submitButton.disabled = false;
+        submitButton.querySelector('span').textContent = 'Analyze leaf';
     }
 });

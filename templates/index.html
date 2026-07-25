@@ -3,93 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plant Disease Detection</title>
+    <meta name="theme-color" content="#123d32">
+    <title>Verdant — Plant Health Check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <div class="background-decoration"></div>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Verdant home">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.4 3.9C13.5 4 7.6 6.8 5.2 12.2c-1.4 3.1-.5 6.2 1.2 7.9 1.8-4.9 5.5-8.7 10.5-10.7-4.1 2.6-7.1 6-8.9 10.3 5.2.8 9.8-2.6 10-8.3.1-2.6-.8-5.2 1.4-7.5Z"/></svg></span>
+            <span>verdant<span class="brand-dot">.</span></span>
+        </a>
+        <span class="header-note"><span class="live-dot"></span> AI plant care</span>
+    </header>
 
-    <div class="container">
-        <header class="header">
-            <div class="hero">
-                <div class="hero-card">
-                    <div class="hero-icon">🌿</div>
-                    <div>
-                        <p class="eyebrow">Smart Plant Monitoring</p>
-                        <h1 class="title">Plant Disease Detection</h1>
-                    </div>
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="overline">Plant health, made legible</p>
+                <h1 id="hero-title">Know what your<br><em>plants need.</em></h1>
+                <p class="hero-summary">Upload a clear leaf photo and receive a focused health assessment with practical next steps.</p>
+                <div class="hero-trust" aria-label="Service benefits">
+                    <span><b>01</b> Image analysis</span><i></i><span><b>02</b> Care guidance</span>
                 </div>
-                <p class="subtitle">Upload a leaf image and get instant disease analysis with clear confidence scores.</p>
-                <div class="badge">Fast • Accurate • Easy</div>
             </div>
-        </header>
-
-        <main class="main-content">
-            <section class="upload-section">
-                <form id="uploadForm" class="upload-form">
-                    <div class="file-input-wrapper">
-                        <label for="imageInput" class="file-label">
-                            <div class="upload-icon">📷</div>
-                            <span class="upload-text">Upload a plant image</span>
-                            <span class="upload-hint">Drag & drop or browse from your device</span>
-                        </label>
-                        <input type="file" id="imageInput" accept="image/*" required class="file-input">
-                    </div>
-                    <button type="submit" class="btn-primary">Analyze Plant</button>
-                </form>
-            </section>
-
-            <section class="quick-features">
-                <div class="feature-card">
-                    <span class="feature-icon">⚡</span>
-                    <h3>Instant results</h3>
-                    <p>Get fast disease detection with a single upload.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">🛡️</span>
-                    <h3>Trusted insights</h3>
-                    <p>Clear diagnosis to help protect your plants quickly.</p>
-                </div>
-                <div class="feature-card">
-                    <span class="feature-icon">🌿</span>
-                    <h3>Garden friendly</h3>
-                    <p>Designed for growers, gardeners, and plant lovers.</p>
-                </div>
-            </section>
-
-            <div class="preview-card" id="previewSection" style="display:none;">
-                <div class="preview-card-top">
-                    <span class="preview-badge">Selected image</span>
-                    <span id="previewCaption" class="preview-caption">Preview of selected plant image.</span>
-                </div>
-                <img id="preview" class="preview-image" alt="Plant preview">
+            <div class="leaf-art" aria-hidden="true">
+                <div class="sun"></div><span class="leaf leaf-one"></span><span class="leaf leaf-two"></span><span class="leaf leaf-three"></span><span class="stem"></span>
+                <p>Observe<br>•<br>Understand<br>•<br>Grow</p>
             </div>
+        </section>
 
-            <div id="result" class="result-container"></div>
-
-            <section class="info-grid">
-                <div class="info-card">
-                    <div class="info-icon">💡</div>
-                    <div>
-                        <h2>Why use this tool?</h2>
-                        <p>Detect symptoms early and protect your crops with a simple image upload. Our model helps identify common plant diseases fast.</p>
-                    </div>
+        <section class="diagnosis-panel" aria-labelledby="upload-title">
+            <div class="panel-heading">
+                <div><p class="overline">Start an assessment</p><h2 id="upload-title">Add a leaf photograph</h2></div>
+                <p>For best results, use natural light and show one leaf clearly.</p>
+            </div>
+            <form id="uploadForm" class="upload-form">
+                <div class="file-input-wrapper">
+                    <label for="imageInput" class="file-label">
+                        <span class="upload-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V3m0 0L7.5 7.5M12 3l4.5 4.5M4 14.5V20h16v-5.5"/></svg></span>
+                        <span class="upload-text">Drop your photo here</span>
+                        <span class="upload-hint">or <u>browse files</u> · JPG, PNG, WEBP</span>
+                    </label>
+                    <input type="file" id="imageInput" accept="image/*" required class="file-input">
                 </div>
-                <div class="info-card">
-                    <div class="info-icon">🔍</div>
-                    <div>
-                        <h2>How it works</h2>
-                        <p>Upload a leaf photo, start the analysis, and review the disease result along with a confidence score and helpful insights.</p>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
+                <button type="submit" class="btn-primary"><span>Analyze leaf</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></button>
+            </form>
+        </section>
 
-    <footer class="footer">
-        <p>Plant Disease Detection • Built for growers and gardeners.</p>
-    </footer>
+        <section class="preview-card" id="previewSection" hidden aria-live="polite">
+            <div class="preview-image-wrap"><img id="preview" class="preview-image" alt="Selected plant leaf preview"></div>
+            <div class="preview-content"><p class="overline">Ready to assess</p><h2 id="previewCaption">Your selected image</h2><p>Check that the leaf is in focus before running the analysis.</p><button type="button" id="changeImage" class="text-button">Choose another image</button></div>
+        </section>
 
+        <div id="result" class="result-container" aria-live="polite"></div>
+
+        <section class="process-section" aria-labelledby="process-title">
+            <div><p class="overline">A simple field check</p><h2 id="process-title">From leaf to next step.</h2></div>
+            <ol class="process-list">
+                <li><span>01</span><div><h3>Photograph</h3><p>Capture the leaf in even, natural light.</p></div></li>
+                <li><span>02</span><div><h3>Assess</h3><p>Our model checks visible plant symptoms.</p></div></li>
+                <li><span>03</span><div><h3>Act</h3><p>Use tailored guidance to care with confidence.</p></div></li>
+            </ol>
+        </section>
+    </main>
+    <footer class="footer"><span>Verdant plant health companion</span><span>Built for curious growers</span></footer>
     <script src="/static/script.js"></script>
 </body>
 </html>
